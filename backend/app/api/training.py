@@ -4,8 +4,8 @@ from sqlalchemy import func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_admin
-from app.database import get_db
-from app.models.training_log import TrainingLog
+from app.core.database import get_db
+from app.models import TrainingLog
 from app.schemas.training import (
     TrainingLogListResponse,
     TrainingLogRead,

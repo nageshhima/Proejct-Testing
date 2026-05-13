@@ -4,7 +4,7 @@ import logging
 from jose import jwt, JWTError
 from passlib.context import CryptContext
 
-from app.config import get_settings
+from app.core.config import get_settings
 
 
 logger = logging.getLogger(__name__)

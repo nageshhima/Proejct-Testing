@@ -1,6 +1,6 @@
 import numpy as np
 
-from app.utils.image_quality import validate_training_image
+from app.services.image_quality import validate_training_image
 
 
 def test_validate_training_image_rejects_small_image() -> None:

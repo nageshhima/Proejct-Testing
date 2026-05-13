@@ -3,7 +3,7 @@ from werkzeug.utils import secure_filename
 import logging
 
 from app.api.deps import require_admin
-from app.config import get_settings
+from app.core.config import get_settings
 from app.utils.file_storage import save_uploaded_video
 
 

@@ -6,8 +6,8 @@ from sqlalchemy.pool import StaticPool
 import logging
 
 from app.main import app
-from app.database import Base, get_db
-from app.utils.security import create_access_token, hash_password
+from app.core.database import Base, get_db
+from app.core.security import create_access_token, hash_password
 from app.models.user import User, ROLE_ADMIN, ROLE_TEACHER, ROLE_STUDENT
 
 # ---------------------------------------------------------------------------

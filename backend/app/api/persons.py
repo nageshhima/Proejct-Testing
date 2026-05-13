@@ -9,10 +9,10 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_admin
-from app.database import get_db
-from app.models.attendance import Attendance
-from app.models.person import Person, PersonImage
-from app.models.user import ROLE_ADMIN, User
+from app.core.database import get_db
+from app.models import Attendance
+from app.models import Person, PersonImage
+from app.models import ROLE_ADMIN, User
 from app.schemas.person import (
     PersonCreate,
     PersonDetail,
@@ -23,11 +23,11 @@ from app.schemas.person import (
 )
 from app.utils.audit import log_audit_event
 from app.utils.file_storage import PERSON_IMAGES_ROOT, save_person_image
-from app.utils.image_quality import validate_training_image
+from app.services.image_quality import validate_training_image
 from app.utils.pagination import paginate_select
 from app.utils.image_utils import bytes_to_cv2_image
-from app.utils.security import hash_password
-from app.config import get_settings
+from app.core.security import hash_password
+from app.core.config import get_settings
 
 
 logger = logging.getLogger(__name__)

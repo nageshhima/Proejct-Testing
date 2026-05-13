@@ -3,8 +3,8 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.audit_log import AuditLog
-from app.models.user import User
+from app.models import AuditLog
+from app.models import User
 
 
 async def log_audit_event(

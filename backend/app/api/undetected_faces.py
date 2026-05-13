@@ -6,9 +6,9 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_teacher_or_admin
-from app.database import get_db
-from app.models.undetected_face import UndetectedFace
-from app.models.user import User
+from app.core.database import get_db
+from app.models import UndetectedFace
+from app.models import User
 from app.schemas.undetected_face import (
     UndetectedFaceCleanupResponse,
     UndetectedFaceListResponse,

@@ -24,14 +24,14 @@ from app.api import (
     users,
     video,
 )
-from app.database import Base, SessionLocal, engine
+from app.core.database import Base, SessionLocal, engine
 import app.models  # noqa: F401 - ensure all model metadata is loaded
-from app.models.user import ROLE_ADMIN, ROLE_STUDENT, User
+from app.models import ROLE_ADMIN, ROLE_STUDENT, User
 from app.services.attendance_service import AttendanceService
 from app.services.face_recognition import FaceRecognitionService
 from app.services.undetected_face_service import UndetectedFaceService
-from app.config import get_settings
-from app.utils.security import ensure_password_hashing_compatibility, hash_password
+from app.core.config import get_settings
+from app.core.security import ensure_password_hashing_compatibility, hash_password
 from app.websocket.stream_handler import router as ws_router
 
 
@@ -332,6 +332,7 @@ app.add_middleware(
         "POST",
         "PUT",
         "DELETE",
+        "OPTIONS",
     ],  # Be specific, don't allow all methods
     allow_headers=["*"],
 )

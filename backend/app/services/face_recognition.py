@@ -10,9 +10,9 @@ import numpy as np
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import get_settings
-from app.models.person import Person, PersonImage
-from app.models.training_log import TrainingLog
+from app.core.config import get_settings
+from app.models import Person, PersonImage
+from app.models import TrainingLog
 from app.utils.cuda_utils import is_cuda_available
 from app.utils.image_utils import load_image
 
@@ -297,9 +297,12 @@ class FaceRecognitionService:
         self, emb: np.ndarray
     ) -> tuple[int | None, str | None, float]:
         with self._state_lock:
+            if not self._index_to_person_id:
+                return None, None, 0.0
+
             if self._gpu_available and self._torch_embeddings is not None:
                 person_id, score = self._search_with_torch_gpu(emb)
-                if person_id is None or score <= settings.recognition_threshold:
+                if person_id is None or score < settings.recognition_threshold:
                     return None, None, score
                 return person_id, self._person_name_cache.get(person_id), score
 
@@ -316,8 +319,8 @@ class FaceRecognitionService:
                     if score > best_score:
                         best_person = person_id
                         best_score = score
-                if best_person is None or best_score <= settings.recognition_threshold:
-                    return None, None, 0.0
+                if best_person is None or best_score < settings.recognition_threshold:
+                    return None, None, best_score if best_person is not None else 0.0
                 return best_person, self._person_name_cache.get(best_person), best_score
 
             query = emb.reshape(1, -1).astype(np.float32)
@@ -328,7 +331,7 @@ class FaceRecognitionService:
                 return None, None, 0.0
 
             person_id = self._index_to_person_id[idx]
-            if score <= settings.recognition_threshold:
+            if score < settings.recognition_threshold:
                 return None, None, score
             return person_id, self._person_name_cache.get(person_id), score
 

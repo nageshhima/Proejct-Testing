@@ -7,8 +7,8 @@ import numpy as np
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import get_settings
-from app.models.undetected_face import UndetectedFace
+from app.core.config import get_settings
+from app.models import UndetectedFace
 from app.utils.file_storage import UNDETECTED_FACES_ROOT, save_undetected_face
 
 

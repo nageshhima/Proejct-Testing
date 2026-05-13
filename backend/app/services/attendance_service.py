@@ -5,8 +5,8 @@ import numpy as np
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import get_settings
-from app.models.attendance import Attendance
+from app.core.config import get_settings
+from app.models import Attendance
 from app.utils.file_storage import save_cropped_face
 
 
@@ -43,9 +43,10 @@ class AttendanceService:
         if latest_attendance is not None:
             latest_timestamp = self._as_utc(latest_attendance.timestamp)
             elapsed = (now - latest_timestamp).total_seconds()
-            if elapsed < settings.attendance_window_seconds:
-                remaining = int(settings.attendance_window_seconds - elapsed)
-                return False, f"Attendance already marked for this window ({remaining}s remaining)"
+            # Ensure window is correctly handled
+            if elapsed < settings.attendance_cooldown_seconds:
+                remaining = int(settings.attendance_cooldown_seconds - elapsed)
+                return False, f"Attendance already marked for this person recently ({remaining}s remaining)"
 
         try:
             face_path = save_cropped_face(
