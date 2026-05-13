@@ -5,9 +5,9 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_admin
-from app.database import get_db
+from app.core.database import get_db
 from app.models.person import Person
-from app.models.user import ROLE_ADMIN, ROLE_STUDENT, ROLE_TEACHER, User
+from app.models import ROLE_ADMIN, ROLE_STUDENT, ROLE_TEACHER, User
 from app.schemas.auth import (
     UserCreateRequest,
     UserListResponse,
@@ -17,7 +17,7 @@ from app.schemas.auth import (
 )
 from app.utils.audit import log_audit_event
 from app.utils.pagination import paginate_select
-from app.utils.security import hash_password
+from app.core.security import hash_password
 
 
 router = APIRouter(prefix="/api/users", tags=["users"])

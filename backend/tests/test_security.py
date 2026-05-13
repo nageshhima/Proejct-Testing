@@ -1,6 +1,6 @@
 import pytest
 
-from app.utils.security import (
+from app.core.security import (
     BCRYPT_MAX_PASSWORD_BYTES,
     ensure_password_hashing_compatibility,
     hash_password,

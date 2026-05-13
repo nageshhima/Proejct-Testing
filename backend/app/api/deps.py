@@ -4,11 +4,11 @@ from fastapi import Cookie, Depends, Header, HTTPException, status
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database import get_db
-from app.models.login_attempt import LoginAttempt
-from app.models.user import ROLE_ADMIN, ROLE_STUDENT, ROLE_TEACHER, User
-from app.utils.security import decode_token, TokenError
-from app.config import get_settings
+from app.core.database import get_db
+from app.models import LoginAttempt
+from app.models import ROLE_ADMIN, ROLE_STUDENT, ROLE_TEACHER, User
+from app.core.security import decode_token, TokenError
+from app.core.config import get_settings
 
 
 settings = get_settings()

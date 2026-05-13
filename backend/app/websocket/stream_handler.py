@@ -13,9 +13,9 @@ from starlette.websockets import WebSocketState
 from fastapi.concurrency import run_in_threadpool
 
 from app.api.deps import authenticate_access_token
-from app.config import get_settings
-from app.database import SessionLocal
-from app.models.user import ROLE_ADMIN, ROLE_TEACHER
+from app.core.config import get_settings
+from app.core.database import SessionLocal
+from app.models import ROLE_ADMIN, ROLE_TEACHER
 from app.services.video_ingestion import VideoIngestionService
 from app.utils.file_storage import VIDEO_UPLOADS_ROOT
 from app.utils.image_utils import crop_face

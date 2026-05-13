@@ -3,8 +3,8 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_admin
-from app.database import get_db
-from app.models.audit_log import AuditLog
+from app.core.database import get_db
+from app.models import AuditLog
 from app.schemas.audit_log import AuditLogListResponse, AuditLogRead
 from app.utils.pagination import paginate_select
 

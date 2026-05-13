@@ -3,10 +3,10 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_teacher_or_admin
-from app.database import get_db
-from app.models.attendance import Attendance
-from app.models.attendance_exception import AttendanceException
-from app.models.user import User
+from app.core.database import get_db
+from app.models import Attendance
+from app.models import AttendanceException
+from app.models import User
 from app.schemas.attendance_exception import (
     AttendanceExceptionCreate,
     AttendanceExceptionListResponse,

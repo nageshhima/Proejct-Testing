@@ -6,7 +6,7 @@ from fastapi.concurrency import run_in_threadpool
 import cv2
 import numpy as np
 
-from app.config import get_settings
+from app.core.config import get_settings
 
 
 logger = logging.getLogger(__name__)

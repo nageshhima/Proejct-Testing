@@ -2,7 +2,7 @@ from datetime import timedelta
 from sqlalchemy import Float, cast, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.attendance import Attendance
+from app.models import Attendance
 from app.models.person import Person
 from app.utils.ist_utils import now_ist, ist_day_start_utc
 

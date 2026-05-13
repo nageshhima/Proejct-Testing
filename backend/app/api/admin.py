@@ -9,13 +9,13 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_admin
-from app.database import get_db
-from app.models.attendance import Attendance
-from app.models.attendance_exception import AttendanceException
-from app.models.undetected_face import UndetectedFace
-from app.models.training_log import TrainingLog
-from app.models.audit_log import AuditLog
-from app.models.user import User
+from app.core.database import get_db
+from app.models import Attendance
+from app.models import AttendanceException
+from app.models import UndetectedFace
+from app.models import TrainingLog
+from app.models import AuditLog
+from app.models import User
 from app.utils.audit import log_audit_event
 
 

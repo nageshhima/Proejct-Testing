@@ -14,12 +14,12 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_admin
-from app.config import get_settings
-from app.database import get_db
-from app.models.attendance import Attendance
-from app.models.holiday import Holiday
+from app.core.config import get_settings
+from app.core.database import get_db
+from app.models import Attendance
+from app.models import Holiday
 from app.models.person import Person
-from app.models.shift import Shift
+from app.models import Shift
 from app.utils.audit import log_audit_event
 from app.utils.ist_utils import ist_day_start_utc, now_ist
 

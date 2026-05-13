@@ -8,10 +8,10 @@ from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user, require_admin, require_teacher_or_admin
-from app.database import get_db
-from app.models.attendance import Attendance
+from app.core.database import get_db
+from app.models import Attendance
 from app.models.person import Person
-from app.models.user import User
+from app.models import User
 from app.schemas.attendance import (
     AttendanceListResponse,
     AttendanceRead,

@@ -6,12 +6,12 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import check_login_rate_limit, record_login_attempt
-from app.database import get_db
+from app.core.database import get_db
 from app.api.deps import get_current_user
-from app.models.user import ROLE_ADMIN, ROLE_STUDENT, User
+from app.models import ROLE_ADMIN, ROLE_STUDENT, User
 from app.schemas.auth import LoginRequest, RefreshRequest, TokenResponse, UserMeResponse
-from app.config import get_settings
-from app.utils.security import (
+from app.core.config import get_settings
+from app.core.security import (
     TokenError,
     create_access_token,
     create_refresh_token,
@@ -52,7 +52,7 @@ async def login(
         value=access_token,
         httponly=True,
         secure=settings.is_production,
-        samesite="lax",
+        samesite="strict" if settings.is_production else "lax",
         path="/",
         max_age=max(1, int((expires_at - datetime.now(timezone.utc)).total_seconds())),
     )
@@ -61,7 +61,7 @@ async def login(
         value=refresh_token,
         httponly=True,
         secure=settings.is_production,
-        samesite="lax",
+        samesite="strict" if settings.is_production else "lax",
         path="/",
     )
     role = user.role or (ROLE_ADMIN if user.is_admin else ROLE_STUDENT)
@@ -119,7 +119,7 @@ async def refresh(
         value=access_token,
         httponly=True,
         secure=settings.is_production,
-        samesite="lax",
+        samesite="strict" if settings.is_production else "lax",
         path="/",
         max_age=max(1, int((expires_at - datetime.now(timezone.utc)).total_seconds())),
     )
@@ -128,7 +128,7 @@ async def refresh(
         value=refresh_token,
         httponly=True,
         secure=settings.is_production,
-        samesite="lax",
+        samesite="strict" if settings.is_production else "lax",
         path="/",
     )
     role = user.role or (ROLE_ADMIN if user.is_admin else ROLE_STUDENT)

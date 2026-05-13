@@ -11,7 +11,7 @@ Key facts from the implementation:
 - No auto-admin-creation on empty DB in this implementation.
 """
 import pytest
-from app.utils.security import create_refresh_token
+from app.core.security import create_refresh_token
 
 
 # ---------------------------------------------------------------------------
